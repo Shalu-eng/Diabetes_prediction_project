@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Diabetes Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Diabetes Prediction Form</h2>
+    <form method="post" action="/predict">
+      <label>Gender:</label>
+      <select name="gender" required>
+        <option value="M">Male</option>
+        <option value="F">Female</option>
+      </select>
+
+      <label>Age:</label>
+      <input type="number" name="age" step="any" required>
+
+      <label>Urea:</label>
+      <input type="number" name="urea" step="any" required>
+
+      <label>Cr:</label>
+      <input type="number" name="cr" step="any" required>
+
+      <label>HbA1c:</label>
+      <input type="number" name="hba1c" step="any" required>
+
+      <label>Chol:</label>
+      <input type="number" name="chol" step="any" required>
+
+      <label>TG:</label>
+      <input type="number" name="tg" step="any" required>
+
+      <label>HDL:</label>
+      <input type="number" name="hdl" step="any" required>
+
+      <label>LDL:</label>
+      <input type="number" name="ldl" step="any" required>
+
+      <label>VLDL:</label>
+      <input type="number" name="vldl" step="any" required>
+
+      <label>BMI:</label>
+      <input type="number" name="bmi" step="any" required>
+
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction_text %}
+      <div class="result">{{ prediction_text }}</div>
+    {% endif %}
+  </div>
+</body>
+</html>
